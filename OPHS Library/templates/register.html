@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<br>
+ <div class="register">
+    <form action="/register" method="post">
+      <h3 class="centre">Sign up</h3>
+      <input type="text" name="email" class="details" id="email" placeholder="email" required><br><br>
+      <input type="text" name="username" class="details" id="username" placeholder="username" required><br><br>
+      <input type="password" name="password" class="details" id="password" placeholder="password" required><br><br>
+      <div class="centre">
+      <input class="command" type="submit" value="sign up"><br>
+	    <a href="/">
+        <button class="command" type="button">back</button>
+      </a>
+      </div>
+    </form>
+ </div>
+
+ {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+{% endblock %}

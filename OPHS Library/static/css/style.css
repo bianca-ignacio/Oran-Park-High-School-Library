@@ -1,0 +1,331 @@
+body {
+    background: #d1eeea;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.banner {
+    background-color: #2e808e;
+    color: #ffffff;
+    padding: 5%;
+    text-align: center;
+}
+
+.logo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    height: 65px;
+    width: auto;
+}
+
+
+.home {
+    background-color: #2e808e;
+    color: #ffffff;
+    border: none;
+    padding: 20px;
+    padding-right: 50px;
+    padding-left: 50px;
+    margin-right: 50px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: medium;
+}
+
+.home:hover {
+    background-color: #014e5a;
+    transform: scale(1.05);
+}
+
+.navigation {
+    display: grid;
+    place-items: center;
+    
+}
+
+.login {
+    width: 400px;
+    margin: 0 auto; /* centers the box */
+    border-radius: 20px;
+    height: 300px;
+    display: grid;       
+    place-items: center;
+    background-color: #2e808e;
+    color: #ffffff;
+}
+
+input {
+    border-radius: 20px;
+    border-color: transparent;
+}
+
+.command {
+    color: #ffffff;
+    font-weight: bold;
+    background-color: #014e5a;
+    border-radius: 20px;
+    border-color: transparent;
+    padding: 10px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.command:hover {
+    color: black;
+    background-color: #d1eeea;
+    transform: scale(1.05);
+}
+.centre {
+    display: grid;
+    place-items: center;
+}
+
+.details {
+    padding: 10px;
+}
+
+.register {
+    width: 400px;
+    margin: 0 auto; /* centers the box */
+    border-radius: 20px;
+    height: 350px;
+    display: grid;       
+    place-items: center;
+    background-color: #2e808e;
+    color: #ffffff;
+}
+
+.flash {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.flash.success {
+    background-color: #c8f7c5;
+    color: #2d7a2d;
+}
+
+.flash.error {
+    background-color: #f7c5c5;
+    color: #7a2d2d;
+}
+
+.room-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centers the whole block */
+}
+
+.subtitle {
+    width: 60%;              /* matches the width of the button row */
+    text-align: left;        /* aligns heading with first button */
+    margin-bottom: 10px;
+}
+
+.room-buttons {
+    width: 60%;              /* same width as subtitle */
+    display: flex;
+    justify-content: flex-start; /* buttons start at the left */
+    gap: 2vw;
+}
+
+.roombutton {
+    width: 20vw;      /* 20% of screen width */
+    height: 20vw;     /* makes them perfect squares */
+    max-width: 180px; /* prevents them from getting too big */
+    max-height: 180px;
+    min-width: 100px; /* prevents them from getting too small */
+    min-height: 100px;
+
+    background-color: #2e808e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 2vw;   /* text scales with screen */
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.roombutton:hover {
+    background-color: #256a75;
+    transform: scale(1.05);
+}
+
+.week-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.nav-btn {
+    background: #2e808e;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.term-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.booking-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.key {
+    min-width: 150px;
+    border-color: #000;
+    border:solid;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+.key-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.table-title {
+    background-color: #2e808e;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+}
+
+.booking-table {
+    border: 2px solid #2e808e;
+    background: white;
+    border-collapse: collapse;
+    width: 600px;   
+    height: 225px;
+}
+
+.booking-table th,
+.booking-table td {
+    padding: 12px;
+    border: 2px solid #000000;
+    text-align: center;
+}
+
+
+.cell {
+    width: 100%;
+    height: 100%;
+}
+
+.key-box {
+    width: 25px;
+    height: 25px;
+    display: inline-block;
+    border: 2px solid #000;
+}
+
+
+.available {
+    background-color: white;
+}
+
+.unavailable {
+    background-color: #2e808e;
+}
+
+.selected {
+    background-color: #999999;
+}
+
+td {
+    position: relative;
+}
+
+.cell-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 10;
+}
+
+/* FIX: move padding from td to the link */
+.booking-table td {
+    padding: 0 !important;
+}
+
+.booking-table td > .cell-link {
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.available:hover {
+    background-color: #e0e0e0;
+    cursor: pointer;
+}
+
+/* Popup-style box */
+.popup-box {
+    background: white;
+    border: 2px solid #2e808e;
+    padding: 25px;
+    width: 350px;
+    border-radius: 6px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* Title */
+.popup-box h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 22px;
+    color: #2e808e;
+}
+
+/* Text spacing */
+.popup-box p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* Buttons */
+.popup-box .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 10px;
+    background: #2e808e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.popup-box .btn:hover {
+    background: #256c77;
+}
+
+/* Cancel button */
+.popup-box .cancel {
+    background: #999;
+}
+
+.popup-box .cancel:hover {
+    background: #777;
+}

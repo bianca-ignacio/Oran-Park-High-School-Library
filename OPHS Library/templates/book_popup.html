@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Room</title>
+    <style>
+        body {
+            background: #d1eeea;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .popup-box {
+            background: white;
+            border: 2px solid #2e808e;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+        }
+
+        .btn {
+            background: #2e808e;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #014e5a;
+        }
+
+        .cancel {
+            background: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="popup-box">
+    <h2>Book Room</h2>
+
+    <p><strong>Date:</strong> {{ date }}</p>
+    <p><strong>Break:</strong> {{ slot }}</p>
+
+    <form action="/confirm_booking" method="POST">
+        <input type="hidden" name="room" value="{{ room }}">
+        <input type="hidden" name="date" value="{{ date }}">
+        <input type="hidden" name="slot" value="{{ slot }}">
+
+        <button class="btn" type="submit">Book Now</button>
+    </form>
+
+    <button class="btn cancel" onclick="window.close()">Cancel</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="centre">
+    <h2>Office</h2>
+    
+    <div class="booking-wrapper">
+
+        <!-- Key -->
+        <div class="key">
+            <h3 class="key-title">Key</h3>
+            <p><span class="key-box unavailable"></span> Unavailable</p>
+            <p><span class="key-box available"></span> Available</p>
+            <p><span class="key-box selected"></span> Selected</p>
+        </div>
+
+        <!-- Booking Table -->
+        <table class="booking-table">
+
+            <thead>
+
+                <!-- FULL-WIDTH HEADING ROW -->
+                <tr>
+                    <th colspan="{{ days|length + 1 }}" class="table-title">
+                        {{ term }} Week {{ week }}
+                    </th>
+                </tr>
+
+                <!-- DATE HEADER ROW -->
+                <tr>
+                    <th>Break</th>
+                    {% for d in days %}
+                        <th>{{ d.strftime("%#d.%m.%y") }}</th>
+                    {% endfor %}
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for slot in time_slots %}
+                <tr>
+                    <td>{{ slot }}</td>
+
+                    {% for d in days %}
+                        {% set date_str = d|string %}
+                        {% set user_id = bookings[slot].get(date_str, 0) %}
+
+                        {% if user_id == 0 %}
+                            {% set url = "/bookpage/" + room|string + "/" + d.strftime("%Y-%m-%d") + "/" + slot + "?page=" + page %}
+                            <td class="available">
+                                <a class="cell-link" href="{{ url }}">
+                                    &nbsp;
+                                </a>
+                            </td>
+                        {% else %}
+                            <td class="unavailable"></td>
+                        {% endif %}
+
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+<br>
+
+<!-- Week Navigation -->
+<div class="week-nav">
+    <a class="nav-btn" href="/office/{{ prev_week.year }}/{{ prev_week.month }}/{{ prev_week.day }}">← Previous Week</a>
+    <a class="nav-btn" href="/office/{{ next_week.year }}/{{ next_week.month }}/{{ next_week.day }}">Next Week →</a>
+</div>
+
+{% endblock %}

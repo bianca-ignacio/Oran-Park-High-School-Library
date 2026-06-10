@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<br>
+
+<div class="centre">
+    <div class="popup-box">
+
+        <h2>Book Room</h2>
+
+        <p><b>Information:</b></p>
+
+        <p>Room: {{ room_name }}</p>
+        <p>Date: {{ date }}</p>
+        <p>Break: {{ slot }}</p>
+
+        <form action="/confirm_booking" method="POST">
+            <input type="hidden" name="room" value="{{ room }}">
+            <input type="hidden" name="date" value="{{ date }}">
+            <input type="hidden" name="slot" value="{{ slot }}">
+            <input type="hidden" name="page" value="{{ page }}">
+
+            <button class="btn" type="submit">Book Now!</button>
+        </form>
+
+        <br>
+
+        <a class="btn cancle" href="/{{ page }}">Cancel</a>
+
+    </div>
+</div>
+
+{% endblock %}
+
